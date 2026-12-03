@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import SectionHeader from './SectionHeader'
-import { personalInfo } from '../data/portfolioData'
+import { personalInfo, clients } from '../data/portfolioData'
 
 const infoRows = [
   { label: 'Location', value: personalInfo.location },
@@ -121,6 +121,47 @@ export default function About({ darkMode = true }) {
           </motion.div>
         </motion.div>
       </div>
+
+      {/* Selected clients */}
+      <motion.div {...fade(0.2)} className="mt-16">
+        <p className={`font-mono text-xs tracking-[0.3em] uppercase mb-6 text-center ${darkMode ? 'text-[#7A8099]/60' : 'text-[#555]/70'}`}>
+          Selected Clients
+        </p>
+        <div className="flex flex-wrap justify-center gap-4">
+          {clients.map((c, i) => (
+            <motion.a
+              key={c.name}
+              href={c.url}
+              target="_blank"
+              rel="noreferrer"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.3 + i * 0.1, ease }}
+              whileHover={{ y: -3 }}
+              className={`group flex items-center gap-4 px-6 py-4 rounded-2xl border transition-all duration-300 ${
+                darkMode
+                  ? 'bg-[#0D1526] border-[#C9A84C]/12 hover:border-[#C9A84C]/45 hover:shadow-[0_8px_30px_rgba(201,168,76,0.08)]'
+                  : 'bg-white border-[#C9A84C]/25 hover:border-[#C9A84C]/55 shadow-sm'
+              }`}
+            >
+              {/* Monogram badge */}
+              <span className={`w-11 h-11 rounded-xl border flex items-center justify-center font-display text-lg font-bold shrink-0 transition-colors duration-300 ${
+                darkMode ? 'border-[#C9A84C]/40 text-[#C9A84C] bg-[#C9A84C]/8 group-hover:bg-[#C9A84C]/15' : 'border-[#C9A84C]/50 text-[#8a6d2f] bg-[#C9A84C]/8 group-hover:bg-[#C9A84C]/15'
+              }`}>
+                {c.name.replace(/[^A-Za-z]/g, '').slice(0, 2).toUpperCase()}
+              </span>
+              <span className="text-left">
+                <span className={`block text-sm font-semibold ${darkMode ? 'text-[#E8E4D9]' : 'text-[#1a1208]'}`}>{c.name}</span>
+                <span className={`block text-xs mt-0.5 ${darkMode ? 'text-[#7A8099]' : 'text-[#555]'}`}>{c.desc}</span>
+              </span>
+              <svg className={`ml-2 shrink-0 transition-all duration-300 ${darkMode ? 'text-[#C9A84C]/0 group-hover:text-[#C9A84C]' : 'text-[#C9A84C]/0 group-hover:text-[#8a6d2f]'}`} width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M7 17L17 7M17 7H7M17 7v10"/>
+              </svg>
+            </motion.a>
+          ))}
+        </div>
+      </motion.div>
       </div>
     </section>
   )

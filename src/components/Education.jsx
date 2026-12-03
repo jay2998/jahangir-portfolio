@@ -43,7 +43,7 @@ export default function Education({ darkMode = true }) {
   return (
     <section id="education" className={`relative z-10 py-28 scroll-mt-24 ${darkMode ? '' : 'bg-[#F9F7F3]'}`}>
       <div className="px-8 md:px-16 max-w-6xl mx-auto">
-      <SectionHeader index="05" eyebrow="Academic Background" title="My" accent="Education" darkMode={darkMode} />
+      <SectionHeader index="06" eyebrow="Academic Background" title="My" accent="Education" darkMode={darkMode} />
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {education.map((edu, i) => (
           <EduCard key={i} edu={edu} index={i} darkMode={darkMode} />

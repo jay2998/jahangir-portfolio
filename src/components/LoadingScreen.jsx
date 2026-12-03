@@ -5,7 +5,14 @@ const name = 'JAHANGIR ALI'.split('')
 const ease = [0.22, 1, 0.36, 1]
 
 export default function LoadingScreen() {
-  const [phase, setPhase] = useState('intro') // intro | exit | done
+  const [phase, setPhase] = useState(() => {
+    // Only play the intro once per browser session
+    try {
+      if (sessionStorage.getItem('ja-intro-seen')) return 'done'
+      sessionStorage.setItem('ja-intro-seen', '1')
+    } catch { /* sessionStorage unavailable */ }
+    return 'intro'
+  })
 
   useEffect(() => {
     const t1 = setTimeout(() => setPhase('exit'), 2400)

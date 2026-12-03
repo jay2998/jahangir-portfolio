@@ -102,7 +102,7 @@ export default function Contact({ darkMode = true }) {
 
   return (
     <section id="contact" className="relative z-10 py-28 px-8 md:px-16 max-w-6xl mx-auto scroll-mt-24">
-      <SectionHeader index="06" eyebrow="Get In Touch" title="Contact" accent="Me" darkMode={darkMode} />
+      <SectionHeader index="07" eyebrow="Get In Touch" title="Contact" accent="Me" darkMode={darkMode} />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
         {/* Left */}

@@ -355,6 +355,64 @@ export const projects = [
   },
 ];
 
+export const caseStudies = [
+  {
+    num: "CS·01",
+    icon: "🚗",
+    title: "Driver Monitoring System",
+    category: "Computer Vision · Edge AI · Automotive Safety",
+    problem:
+      "Driver drowsiness and distraction are leading causes of road accidents. Existing solutions were either cloud-dependent (unusable without connectivity) or too bulky for real-world vehicles.",
+    approach:
+      "Built a real-time computer vision pipeline running entirely on an NVIDIA Jetson Nano edge device — facial landmark detection tracks eye aspect ratio and head pose to flag drowsiness and inattentiveness, triggering live in-cabin alerts without any cloud dependency.",
+    outcome:
+      "Achieved low-latency detection suitable for in-vehicle use and published the work through the ECASP research track at IIT.",
+    publication: "https://ecasp.ece.iit.edu/publications/2012-present/2023-12.pdf",
+    tags: ["Raspberry Pi", "Jetson Nano", "Python", "OpenCV", "Edge AI"],
+  },
+  {
+    num: "CS·02",
+    icon: "📶",
+    title: "COVID-19 Contact Tracing App",
+    category: "Mobile · Bluetooth LE · Privacy Engineering",
+    problem:
+      "Manual contact tracing during COVID-19 was slow and raised privacy concerns — health authorities needed proximity detection that worked offline and couldn't identify individuals.",
+    approach:
+      "Designed an Android app using Bluetooth Low Energy beacons for anonymous proximity detection. Exposure tokens rotate continuously and identity broadcasts are cryptographically blinded so encounters can't be linked back to a person.",
+    outcome:
+      "Delivered a working privacy-preserving tracing prototype and published the identity broadcast protocol on ResearchGate.",
+    publication: "https://www.researchgate.net/publication/353808582_Privacy-preserving_Identity_Broadcast_for_Contact_Tracing_Applications",
+    tags: ["Android", "Bluetooth BLE", "Java", "Privacy", "Epidemiology"],
+  },
+  {
+    num: "CS·03",
+    icon: "🏠",
+    title: "IoT Home Automation Platform",
+    category: "IoT · Embedded Systems · Web Dashboard",
+    problem:
+      "Homeowners needed a single, secure interface to monitor and control electrical components remotely — most consumer solutions were either expensive, vendor-locked, or lacked proper access control.",
+    approach:
+      "Paired Arduino and Raspberry Pi nodes with a custom web dashboard. Implemented role-based access control so different household members get appropriate permissions, with real-time status feedback over the local network.",
+    outcome:
+      "A working end-to-end smart-home prototype demonstrating secure remote device control with granular user roles.",
+    publication: null,
+    tags: ["Arduino", "Raspberry Pi", "IoT", "WebSockets", "RBAC"],
+  },
+]
+
+export const clients = [
+  {
+    name: "DECL — Developex Engineering & Construction",
+    desc: "Corporate website for engineering & construction services",
+    url: "https://decl.com.pk",
+  },
+  {
+    name: "Tanveer Traders",
+    desc: "Business website — AC repair & appliance services, Lahore",
+    url: "https://tanveertraders.com",
+  },
+]
+
 export const education = [
   {
     degree: "MASTER OF ENGINEERING",

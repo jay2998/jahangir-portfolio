@@ -175,7 +175,7 @@ function PhotoAlbum({ images, title, darkMode, onOpen }) {
   // Multiple photos — endlessly rolling filmstrip that pauses & zooms on hover
   const strip = [...images, ...images] // duplicate for seamless loop
   return (
-    <div className="relative h-52 overflow-hidden border-b border-[#C9A84C]/10 bg-[#080E1C]">
+    <div className={`relative h-52 overflow-hidden border-b ${darkMode ? 'border-[#C9A84C]/10 bg-[#080E1C]' : 'border-[#C9A84C]/15 bg-[#f5f1e8]'}`}>
       {/* filmstrip sprocket holes */}
       <div
         className="absolute top-0 left-0 right-0 h-3 z-10 opacity-60"
@@ -205,8 +205,8 @@ function PhotoAlbum({ images, title, darkMode, onOpen }) {
       </div>
 
       {/* edge fades */}
-      <div className="absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-[#0D1526] to-transparent z-[5] pointer-events-none" />
-      <div className="absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#0D1526] to-transparent z-[5] pointer-events-none" />
+      <div className={`absolute inset-y-0 left-0 w-10 z-[5] pointer-events-none ${darkMode ? 'bg-gradient-to-r from-[#0D1526] to-transparent' : 'bg-gradient-to-r from-[#f5f1e8] to-transparent'}`} />
+      <div className={`absolute inset-y-0 right-0 w-10 z-[5] pointer-events-none ${darkMode ? 'bg-gradient-to-l from-[#0D1526] to-transparent' : 'bg-gradient-to-l from-[#f5f1e8] to-transparent'}`} />
 
       {/* photo count badge */}
       <span className={`absolute bottom-5 left-3 z-10 font-mono text-[10px] px-2.5 py-1 rounded-full border backdrop-blur-md tracking-widest uppercase ${

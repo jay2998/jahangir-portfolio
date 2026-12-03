@@ -7,6 +7,7 @@ const sections = [
   { id: 'skills',      label: 'Skills' },
   { id: 'experience',  label: 'Experience' },
   { id: 'projects',    label: 'Projects' },
+  { id: 'case-studies', label: 'Case Studies' },
   { id: 'education',   label: 'Education' },
   { id: 'contact',     label: 'Contact' },
 ]

@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { personalInfo } from '../data/portfolioData'
 
-const links = ['about', 'skills', 'experience', 'projects', 'education', 'contact']
+const links = ['about', 'skills', 'experience', 'projects', 'case-studies', 'education', 'contact']
 
 export default function Navbar({ darkMode, setDarkMode }) {
   const [scrolled, setScrolled] = useState(false)
