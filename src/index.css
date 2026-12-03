@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@300;400;500&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -8,7 +8,7 @@
 
 ::-webkit-scrollbar { width: 5px; }
 ::-webkit-scrollbar-track { background: #080E1C; }
-::-webkit-scrollbar-thumb { background: #C9A84C; border-radius: 3px; }
+::-webkit-scrollbar-thumb { background: linear-gradient(#C9A84C, #E8C96A); border-radius: 3px; }
 
 body {
   background: #080E1C;
@@ -22,17 +22,76 @@ body {
   color: #fff;
 }
 
+/* Ambient dot grid */
 body::before {
   content: '';
   position: fixed;
   inset: 0;
   pointer-events: none;
-  background-image: radial-gradient(rgba(201, 168, 76, 0.06) 0.8px, transparent 0.8px);
-  background-size: 24px 24px;
-  opacity: 0.25;
+  background-image: radial-gradient(rgba(201, 168, 76, 0.07) 0.8px, transparent 0.8px);
+  background-size: 26px 26px;
+  opacity: 0.3;
   z-index: -1;
+}
+
+/* Film-grain noise overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  z-index: 60;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Rolling photo album */
+@keyframes album-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes ken-burns {
+  0%   { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.12) translate(-1.5%, -1%); }
+}
+.album-strip {
+  animation: album-scroll 28s linear infinite;
+}
+.album-strip:hover {
+  animation-play-state: paused;
+}
+.album-single {
+  animation: ken-burns 14s ease-in-out infinite alternate;
 }
 
 /* Light mode scrollbar */
 body.light-scrollbar::-webkit-scrollbar-track { background: #f0ede8; }
-body.light-scrollbar::-webkit-scrollbar-thumb { background: #C9A84C; border-radius: 3px; }
+body.light-scrollbar::-webkit-scrollbar-thumb { background: linear-gradient(#C9A84C, #E8C96A); border-radius: 3px; }
+
+/* Shared utilities */
+@layer utilities {
+  .glass {
+    @apply backdrop-blur-xl;
+  }
+  .text-gradient-gold {
+    background: linear-gradient(120deg, #C9A84C 0%, #E8C96A 40%, #C9A84C 80%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .card-sheen {
+    position: relative;
+    overflow: hidden;
+  }
+  .card-sheen::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(500px circle at var(--mx, 50%) var(--my, -20%), rgba(201, 168, 76, 0.14), transparent 45%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+  .card-sheen:hover::before { opacity: 1; }
+}

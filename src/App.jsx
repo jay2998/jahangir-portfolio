@@ -9,6 +9,7 @@ import Education from './components/Education'
 import Contact from './components/Contact'
 import ScrollToTop from './components/ScrollToTop'
 import ScrollProgress from './components/ScrollProgress'
+import SectionDots from './components/SectionDots'
 import LoadingScreen from './components/LoadingScreen'
 import CursorGlow from './components/CursorGlow'
 
@@ -40,6 +41,7 @@ function App() {
           © 2026 <span className="text-[#C9A84C]">Jahangir Ali</span> · Full Stack Developer & Network Administrator · Remote
         </footer>
         <ScrollToTop darkMode={darkMode} />
+        <SectionDots darkMode={darkMode} />
       </div>
     </>
   )

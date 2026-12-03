@@ -1,4 +1,5 @@
-import { useScrollAnimation } from '../hooks/useScrollAnimation'
+import { motion } from 'framer-motion'
+import SectionHeader from './SectionHeader'
 import { personalInfo } from '../data/portfolioData'
 
 const infoRows = [
@@ -10,88 +11,115 @@ const infoRows = [
 ]
 
 const specialties = [
-  { icon: '🌐', label: 'Networking' },
-  { icon: '💻', label: 'Full Stack Dev' },
-  { icon: '🔒', label: 'IT Security' },
+  { icon: '🌐', label: 'Networking & Infra' },
+  { icon: '📱', label: 'Web & Mobile Dev' },
+  { icon: '🤖', label: 'AI, IoT & Security' },
   { icon: '☁️', label: 'Cloud & M365' },
 ]
 
-export default function About({ darkMode = true }) {
-  const { ref: leftRef, isVisible: leftVisible } = useScrollAnimation()
-  const { ref: rightRef, isVisible: rightVisible } = useScrollAnimation()
+const ease = [0.22, 1, 0.36, 1]
+const fade = (delay = 0) => ({
+  initial: { opacity: 0, y: 30 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: '-60px' },
+  transition: { duration: 0.7, delay, ease },
+})
 
+export default function About({ darkMode = true }) {
   return (
     <section id="about" className={`relative z-10 py-28 scroll-mt-24 ${darkMode ? '' : 'bg-[#F9F7F3]'}`}>
       <div className="px-8 md:px-16 max-w-6xl mx-auto">
-      <div className="mb-14">
-        <p className={`font-mono text-xs tracking-[0.3em] uppercase mb-3 ${darkMode ? 'text-[#C9A84C]/60' : 'text-[#C9A84C]/80'}`}>01 — About Me</p>
-        <h2 className={`font-display text-4xl md:text-5xl font-bold ${darkMode ? 'text-[#E8E4D9]' : 'text-[#1a1208]'}`}>Who I <span className="text-[#C9A84C]">Am</span></h2>
-        <div className="w-16 h-px bg-gradient-to-r from-[#C9A84C] to-transparent mt-5" />
-      </div>
+      <SectionHeader index="01" eyebrow="About Me" title="Who I" accent="Am" darkMode={darkMode} />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
         {/* Left */}
-        <div
-          ref={leftRef}
-          className={`transition-all duration-700 ${leftVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-10'}`}
-        >
+        <motion.div {...fade()}>
           <p className={`leading-relaxed mb-4 text-sm ${darkMode ? 'text-[#7A8099]' : 'text-[#444]'}`}>
-            I’m a results-driven <span className="text-[#C9A84C] font-medium">Full Stack Developer & Network Administrator</span> who blends reliable infrastructure delivery with practical product development.
+            I’m an <span className="text-[#C9A84C] font-medium">IT and software professional</span> with 7+ years of experience spanning enterprise networking, IT support, network infrastructure, and full-stack web & mobile application development.
           </p>
           <p className={`leading-relaxed mb-4 text-sm ${darkMode ? 'text-[#7A8099]' : 'text-[#444]'}`}>
-            With hands-on experience across <span className="text-[#C9A84C] font-medium">Pakistan, Canada, and the United Kingdom</span>, I’ve built secure networks, supported high-availability systems, and shipped web applications that solve real business needs.
+            My technical foundation covers <span className="text-[#C9A84C] font-medium">routers, switches, firewalls, VPNs, Windows Server, Active Directory, Microsoft 365, React, Flutter, Dart and Tailwind CSS</span> — alongside infrastructure work, I build practical applications that support real-world business needs.
+          </p>
+          <p className={`leading-relaxed mb-4 text-sm ${darkMode ? 'text-[#7A8099]' : 'text-[#444]'}`}>
+            I’ve created <span className="text-[#C9A84C] font-medium">event management systems, point-of-sale solutions, and e-commerce mobile platforms</span>, focusing on user-friendly interfaces, business workflows, product & service management, and transaction functionality that helps organizations run smoother.
           </p>
           <p className={`leading-relaxed mb-6 text-sm ${darkMode ? 'text-[#7A8099]' : 'text-[#444]'}`}>
-            My work is grounded in <span className="text-[#C9A84C] font-medium">stability, clarity, and execution</span> — whether that means resolving incidents quickly or designing polished user experiences.
+            My broader interests include <span className="text-[#C9A84C] font-medium">generative AI, IoT smart-home prototypes, machine-learning safety systems, cybersecurity and enterprise technology</span>. I’m particularly drawn to opportunities in full-stack web development, mobile apps, Flutter, React, IT infrastructure and technical support — combining software and infrastructure expertise to build practical, scalable, user-focused solutions.
           </p>
 
           <div className="grid gap-2.5 mb-8">
-            {personalInfo.highlights.map((item) => (
-              <div key={item} className={`flex items-start gap-3 rounded-lg border px-4 py-3 text-sm ${darkMode ? 'bg-[#0D1526]/70 border-[#C9A84C]/10 text-[#E8E4D9]' : 'bg-[#F9F7F3] border-[#C9A84C]/20 text-[#333]'}`}>
+            {personalInfo.highlights.map((item, i) => (
+              <motion.div
+                key={item}
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.2 + i * 0.08, ease }}
+                className={`flex items-start gap-3 rounded-xl border px-4 py-3 text-sm card-sheen ${darkMode ? 'bg-[#0D1526]/70 border-[#C9A84C]/10 text-[#E8E4D9]' : 'bg-[#F9F7F3] border-[#C9A84C]/20 text-[#333]'}`}
+              >
                 <span className="mt-0.5 text-[#C9A84C]">•</span>
                 <span>{item}</span>
-              </div>
+              </motion.div>
             ))}
           </div>
 
           <div className="flex flex-col gap-2.5">
-            {infoRows.map((row) => (
-              <div key={row.label} className={`flex items-center gap-4 px-5 py-3.5 border rounded-lg text-sm transition-colors duration-300 ${darkMode ? 'bg-[#0D1526] border-[#C9A84C]/10 hover:border-[#C9A84C]/30' : 'bg-white border-[#C9A84C]/20 hover:border-[#C9A84C]/40 hover:bg-[#F9F7F3]'}`}>
+            {infoRows.map((row, i) => (
+              <motion.div
+                key={row.label}
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.4 + i * 0.06, ease }}
+                className={`flex items-center gap-4 px-5 py-3.5 border rounded-xl text-sm transition-all duration-300 ${darkMode ? 'bg-[#0D1526] border-[#C9A84C]/10 hover:border-[#C9A84C]/40' : 'bg-white border-[#C9A84C]/20 hover:border-[#C9A84C]/50 hover:bg-[#F9F7F3]'}`}
+              >
                 <span className={`font-mono text-xs w-20 shrink-0 tracking-wider ${darkMode ? 'text-[#C9A84C]/70' : 'text-[#555]'}`}>{row.label}</span>
                 <span className="w-px h-4 bg-[#C9A84C]/20 shrink-0" />
                 <span className={`text-xs ${darkMode ? 'text-[#E8E4D9]' : 'text-[#1a1208]'}`}>{row.value}</span>
-              </div>
+              </motion.div>
             ))}
           </div>
-        </div>
+        </motion.div>
 
         {/* Right */}
-        <div
-          ref={rightRef}
-          className={`transition-all duration-700 delay-150 ${rightVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-10'}`}
-        >
-          <div className={`border rounded-2xl p-8 relative overflow-hidden ${darkMode ? 'bg-[#0D1526] border-[#C9A84C]/15' : 'bg-white border-[#C9A84C]/20 shadow-sm'}`}>
+        <motion.div {...fade(0.15)}>
+          <motion.div
+            className={`border rounded-3xl p-8 relative overflow-hidden card-sheen ${darkMode ? 'bg-[#0D1526] border-[#C9A84C]/15' : 'bg-white border-[#C9A84C]/20 shadow-sm'}`}
+            whileHover={{ y: -4 }}
+            transition={{ type: 'spring', stiffness: 300, damping: 25 }}
+          >
             <div className={`absolute top-0 left-0 right-0 h-px ${darkMode ? 'bg-gradient-to-r from-transparent via-[#C9A84C]/50 to-transparent' : 'bg-gradient-to-r from-transparent via-[#C9A84C]/30 to-transparent'}`} />
-            <div className={`absolute bottom-0 left-0 right-0 h-px ${darkMode ? 'bg-gradient-to-r from-transparent via-[#C9A84C]/20 to-transparent' : 'bg-gradient-to-r from-transparent via-[#C9A84C]/15 to-transparent'}`} />
+            <div className={`absolute -top-20 -right-20 w-48 h-48 rounded-full pointer-events-none ${darkMode ? 'bg-[#C9A84C]/5' : 'bg-[#C9A84C]/8'}`} style={{ filter: 'blur(40px)' }} />
 
-            <p className={`font-mono text-xs mb-6 tracking-wider ${darkMode ? 'text-[#7A8099]/60' : 'text-[#555]/70'}`}>// expertise</p>
+            <p className={`font-mono text-xs mb-6 tracking-wider ${darkMode ? 'text-[#7A8099]/60' : 'text-[#555]/70'}`}>{'// expertise'}</p>
             <div className="grid grid-cols-2 gap-3">
-              {specialties.map((s) => (
-                <div
+              {specialties.map((s, i) => (
+                <motion.div
                   key={s.label}
-                  className={`flex flex-col items-center gap-3 py-7 px-3 border rounded-xl text-center transition-all duration-300 hover:-translate-y-1 cursor-default ${
-                    darkMode 
-                      ? 'bg-[#111D33] border-[#C9A84C]/8 hover:border-[#C9A84C]/40 hover:bg-[#C9A84C]/5' 
-                      : 'bg-[#F9F7F3] border-[#C9A84C]/15 hover:border-[#C9A84C]/40 hover:bg-[#F0EDE8]'
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 0.3 + i * 0.08, ease }}
+                  whileHover={{ y: -4, scale: 1.03 }}
+                  className={`flex flex-col items-center gap-3 py-7 px-3 border rounded-2xl text-center transition-colors duration-300 cursor-default ${
+                    darkMode
+                      ? 'bg-[#111D33] border-[#C9A84C]/10 hover:border-[#C9A84C]/40 hover:bg-[#C9A84C]/5'
+                      : 'bg-[#F9F7F3] border-[#C9A84C]/15 hover:border-[#C9A84C]/40 hover:bg-[#f0ede8]'
                   }`}
                 >
-                  <span className="text-3xl">{s.icon}</span>
+                  <motion.span
+                    className="text-3xl"
+                    whileHover={{ rotate: [0, -10, 10, 0] }}
+                    transition={{ duration: 0.5 }}
+                  >
+                    {s.icon}
+                  </motion.span>
                   <span className={`text-xs tracking-wide ${darkMode ? 'text-[#7A8099]' : 'text-[#333]'}`}>{s.label}</span>
-                </div>
+                </motion.div>
               ))}
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </div>
       </div>
     </section>

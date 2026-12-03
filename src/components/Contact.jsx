@@ -1,4 +1,5 @@
-import { useScrollAnimation } from '../hooks/useScrollAnimation'
+import { motion } from 'framer-motion'
+import SectionHeader from './SectionHeader'
 import { personalInfo } from '../data/portfolioData'
 import GitHubStats from './GitHubStats'
 import { useState, useRef } from 'react'
@@ -62,9 +63,15 @@ const contactLinks = [
   },
 ]
 
+const ease = [0.22, 1, 0.36, 1]
+const fade = (delay = 0, x = -24) => ({
+  initial: { opacity: 0, x },
+  whileInView: { opacity: 1, x: 0 },
+  viewport: { once: true, margin: '-60px' },
+  transition: { duration: 0.7, delay, ease },
+})
+
 export default function Contact({ darkMode = true }) {
-  const { ref: leftRef, isVisible: leftVisible } = useScrollAnimation()
-  const { ref: rightRef, isVisible: rightVisible } = useScrollAnimation()
   const formRef = useRef(null)
 
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' })
@@ -94,21 +101,17 @@ export default function Contact({ darkMode = true }) {
   }
 
   return (
-    <section id="contact" className="relative z-10 py-28 px-8 md:px-16 max-w-6xl mx-auto">
-      <div className="mb-14">
-        <p className={`font-mono text-xs tracking-[0.3em] uppercase mb-3 ${darkMode ? 'text-[#C9A84C]/60' : 'text-[#C9A84C]/80'}`}>06 — Get In Touch</p>
-        <h2 className={`font-display text-4xl md:text-5xl font-bold ${darkMode ? 'text-[#E8E4D9]' : 'text-[#1a1208]'}`}>Contact <span className="text-[#C9A84C]">Me</span></h2>
-        <div className="w-16 h-px bg-gradient-to-r from-[#C9A84C] to-transparent mt-5" />
-      </div>
+    <section id="contact" className="relative z-10 py-28 px-8 md:px-16 max-w-6xl mx-auto scroll-mt-24">
+      <SectionHeader index="06" eyebrow="Get In Touch" title="Contact" accent="Me" darkMode={darkMode} />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
         {/* Left */}
-        <div ref={leftRef} className={`transition-all duration-700 ${leftVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'}`}>
+        <motion.div {...fade()}>
           <p className={`text-sm leading-relaxed mb-8 ${darkMode ? 'text-[#7A8099]' : 'text-[#444]'}`}>
             Open to freelance projects, full-time roles, and strategic collaborations. I enjoy solving operational challenges and turning ideas into dependable digital experiences.
           </p>
           <div className="flex flex-col gap-3">
-            {contactLinks.map((link, i) => {
+            {contactLinks.map((link) => {
               const Tag = link.href ? 'a' : 'div'
               return (
                 <Tag
@@ -138,11 +141,11 @@ export default function Contact({ darkMode = true }) {
           </div>
 
           {/* GitHub live stats */}
-          <GitHubStats />
-        </div>
+          <GitHubStats darkMode={darkMode} />
+        </motion.div>
 
         {/* Right — form */}
-        <div ref={rightRef} className={`transition-all duration-700 delay-150 ${rightVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'}`}>
+        <motion.div {...fade(0.15, 24)}>
           <form ref={formRef} className="flex flex-col gap-5" onSubmit={handleSubmit}>
             {[
               { id: 'name',    label: 'Your Name',  type: 'text',  placeholder: 'Enter your name' },
@@ -207,7 +210,7 @@ export default function Contact({ darkMode = true }) {
               {status === 'sending' ? 'Sending...' : 'Send Message →'}
             </button>
           </form>
-        </div>
+        </motion.div>
       </div>
     </section>
   )
