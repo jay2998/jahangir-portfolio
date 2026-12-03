@@ -81,7 +81,7 @@ function Lightbox({ images, index, title, darkMode, onClose, onNavigate }) {
       <div className="absolute top-0 left-0 right-0 flex items-center justify-between px-6 py-5">
         <div>
           <p className="font-mono text-[10px] tracking-[0.3em] uppercase text-[#C9A84C]/70">{title}</p>
-          <p className="font-mono text-xs text-[#7A8099] mt-1">{index + 1} / {images.length}</p>
+          <p className={`font-mono text-xs mt-1 ${darkMode ? 'text-[#7A8099]' : 'text-[#666]'}`}>{index + 1} / {images.length}</p>
         </div>
         <button
           onClick={onClose}
