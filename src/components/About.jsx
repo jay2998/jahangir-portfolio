@@ -145,11 +145,14 @@ export default function About({ darkMode = true }) {
                   : 'bg-white border-[#C9A84C]/25 hover:border-[#C9A84C]/55 shadow-sm'
               }`}
             >
-              {/* Monogram badge */}
-              <span className={`w-11 h-11 rounded-xl border flex items-center justify-center font-display text-lg font-bold shrink-0 transition-colors duration-300 ${
-                darkMode ? 'border-[#C9A84C]/40 text-[#C9A84C] bg-[#C9A84C]/8 group-hover:bg-[#C9A84C]/15' : 'border-[#C9A84C]/50 text-[#8a6d2f] bg-[#C9A84C]/8 group-hover:bg-[#C9A84C]/15'
-              }`}>
-                {c.name.replace(/[^A-Za-z]/g, '').slice(0, 2).toUpperCase()}
+              {/* Client logo */}
+              <span className="w-28 h-14 rounded-xl border border-[#C9A84C]/20 bg-white flex items-center justify-center px-3 shrink-0 overflow-hidden">
+                <img
+                  src={c.logo}
+                  alt={`${c.name} logo`}
+                  className="max-h-9 max-w-full object-contain"
+                  loading="lazy"
+                />
               </span>
               <span className="text-left">
                 <span className={`block text-sm font-semibold ${darkMode ? 'text-[#E8E4D9]' : 'text-[#1a1208]'}`}>{c.name}</span>

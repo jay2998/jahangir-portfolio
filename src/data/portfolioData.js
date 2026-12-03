@@ -405,11 +405,13 @@ export const clients = [
     name: "DECL — Developex Engineering & Construction",
     desc: "Corporate website for engineering & construction services",
     url: "https://decl.com.pk",
+    logo: "/images/clients/decl-logo.png",
   },
   {
     name: "Tanveer Traders",
     desc: "Business website — AC repair & appliance services, Lahore",
     url: "https://tanveertraders.com",
+    logo: "/images/clients/tanveer-logo.png",
   },
 ]
 
