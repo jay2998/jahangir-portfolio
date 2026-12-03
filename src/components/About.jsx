@@ -127,7 +127,7 @@ export default function About({ darkMode = true }) {
         <p className={`font-mono text-xs tracking-[0.3em] uppercase mb-6 text-center ${darkMode ? 'text-[#7A8099]/60' : 'text-[#555]/70'}`}>
           Selected Clients
         </p>
-        <div className="flex flex-wrap justify-center gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
           {clients.map((c, i) => (
             <motion.a
               key={c.name}
