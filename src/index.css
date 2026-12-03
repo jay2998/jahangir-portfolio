@@ -95,3 +95,12 @@ body.light-scrollbar::-webkit-scrollbar-thumb { background: linear-gradient(#C9A
   }
   .card-sheen:hover::before { opacity: 1; }
 }
+
+/* Light-mode gold text: deepen/shade up for readability on light backgrounds */
+body.light-scrollbar .text-\[\#C9A84C\] { color: #8a6d2f; }
+body.light-scrollbar .text-\[\#C9A84C\]\/60 { color: rgb(138 109 47 / 0.9); }
+body.light-scrollbar .text-\[\#C9A84C\]\/70,
+body.light-scrollbar .text-\[\#C9A84C\]\/80 { color: #8a6d2f; }
+body.light-scrollbar .hover\:text-\[\#C9A84C\]:hover { color: #8a6d2f; }
+body.light-scrollbar .group:hover .group-hover\:text-\[\#C9A84C\],
+body.light-scrollbar .group:hover .group-hover\:text-\[\#C9A84C\]\/60 { color: #8a6d2f; }

@@ -1,38 +1,48 @@
 import { useEffect, useState } from 'react'
 
-const REPOS = [
-  'jay2998/E-commerce-frontend',
-  'jay2998/Pulse-check',
-  'jay2998/real_live_aqi',
-  'jay2998/finance-dashboard',
-  'jay2998/ContactTracingApp',
-]
+const CACHE_KEY = 'ja-github-stats'
+const CACHE_TTL = 30 * 60 * 1000 // 30 minutes
+
+function readCache() {
+  try {
+    const raw = localStorage.getItem(CACHE_KEY)
+    if (!raw) return null
+    const { data, ts } = JSON.parse(raw)
+    return Date.now() - ts < CACHE_TTL ? data : null
+  } catch {
+    return null
+  }
+}
 
 export function useGitHubStats() {
-  const [stats, setStats] = useState(null)
-  const [loading, setLoading] = useState(true)
+  const [stats, setStats] = useState(() => readCache())
+  const [loading, setLoading] = useState(() => !readCache())
 
   useEffect(() => {
+    const cached = readCache()
+    if (cached) {
+      setStats(cached)
+      setLoading(false)
+      return
+    }
+
     async function fetchStats() {
       try {
-        const results = await Promise.all(
-          REPOS.map(repo =>
-            fetch(`https://api.github.com/repos/${repo}`)
-              .then(r => r.ok ? r.json() : null)
-              .catch(() => null)
-          )
-        )
+        const res = await fetch('https://api.github.com/users/jay2998/repos?per_page=100&sort=updated')
+        if (!res.ok) throw new Error(`GitHub API ${res.status}`)
+        const repos = await res.json()
 
-        const valid = results.filter(Boolean)
-        const totalStars = valid.reduce((sum, r) => sum + (r.stargazers_count || 0), 0)
-        const totalForks = valid.reduce((sum, r) => sum + (r.forks_count || 0), 0)
+        const totalStars = repos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0)
+        const totalForks = repos.reduce((sum, r) => sum + (r.forks_count || 0), 0)
+        const topRepos = [...repos]
+          .sort((a, b) => (b.stargazers_count || 0) - (a.stargazers_count || 0))
+          .slice(0, 5)
 
-        // Fetch total commit count for user
-        const eventsRes = await fetch('https://api.github.com/users/jay2998/repos?per_page=100')
-        const repos = eventsRes.ok ? await eventsRes.json() : []
-        const totalRepos = repos.length
-
-        setStats({ totalStars, totalForks, totalRepos, repos: valid })
+        const data = { totalStars, totalForks, totalRepos: repos.length, repos: topRepos }
+        setStats(data)
+        try {
+          localStorage.setItem(CACHE_KEY, JSON.stringify({ data, ts: Date.now() }))
+        } catch { /* storage unavailable */ }
       } catch {
         setStats(null)
       } finally {

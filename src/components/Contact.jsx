@@ -127,7 +127,7 @@ export default function Contact({ darkMode = true }) {
                     {link.icon}
                   </span>
                   <div>
-                    <p className="font-mono text-xs text-[#7A8099]/60 tracking-widest uppercase mb-0.5">{link.label}</p>
+                    <p className={`font-mono text-xs tracking-widest uppercase mb-0.5 ${darkMode ? 'text-[#7A8099]/60' : 'text-[#666]'}`}>{link.label}</p>
                     <p className={`text-sm ${darkMode ? 'text-[#E8E4D9]' : 'text-[#1a1208]'}`}>{link.value}</p>
                   </div>
                   {link.href && (
