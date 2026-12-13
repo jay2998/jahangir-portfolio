@@ -44,7 +44,7 @@ function App() {
         <Education darkMode={darkMode} />
         <Contact darkMode={darkMode} />
         <footer className={`text-center py-8 border-t font-mono text-xs relative z-10 ${foot}`}>
-          © 2026 <span className="text-[#C9A84C]">Jahangir Ali</span> · Full Stack Developer & Network Administrator · Remote
+          © 2026 <span className="text-[#C9A84C]">Jahangir Ali</span> · Full Stack Developer & Network Administrator · Lahore, Pakistan
         </footer>
         <ScrollToTop darkMode={darkMode} />
         <SectionDots darkMode={darkMode} />

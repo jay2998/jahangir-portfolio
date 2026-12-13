@@ -141,7 +141,7 @@ export default function Hero({ darkMode = true }) {
             variants={item}
             className={`text-sm md:text-base max-w-lg leading-relaxed mb-10 ${isDark ? 'text-[#7A8099]' : 'text-[#333]/80'}`}
           >
-            <span className="text-[#C9A84C] font-semibold">Remote · Available Worldwide</span> — I combine
+            <span className="text-[#C9A84C] font-semibold">Lahore, Pakistan · Open to remote work</span> — I combine
             <span className={isDark ? 'text-[#E8E4D9] font-semibold' : 'text-[#0a0a0a] font-semibold'}> network engineering</span>,
             <span className={isDark ? 'text-[#E8E4D9] font-semibold' : 'text-[#0a0a0a] font-semibold'}> IT operations</span>, and
             <span className={isDark ? 'text-[#E8E4D9] font-semibold' : 'text-[#0a0a0a] font-semibold'}> full-stack web & mobile development</span> to deliver dependable systems and modern digital products.
@@ -162,7 +162,7 @@ export default function Hero({ darkMode = true }) {
               <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover/btn:translate-x-full transition-transform duration-700" />
             </MagneticButton>
             <MagneticButton
-              href="/cv/Jahangir_Ali_CV_Pakistan.pdf"
+              href="/cv/Jahangir_Ali_CV_2026.pdf"
               download
               className={`px-7 py-3.5 font-sans text-sm font-semibold tracking-wide rounded-full border transition-colors duration-300 ${
                 isDark
